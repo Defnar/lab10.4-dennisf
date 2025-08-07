@@ -7,22 +7,22 @@ export default function Blog() {
       <nav>
         <ul>
           <li>
-            <Link to="cheesepost">Cheese Post</Link>
+            <Link to="/blog/cheesepost">Cheese Post</Link>
           </li>
           <li>
-            <Link to="zombiepost">Zombie Post</Link>
+            <Link to="/blog/zombiepost">Zombie Post</Link>
           </li>
           <li>
-            <Link to="baconpost">Bacon Post</Link>
+            <Link to="/blog/baconpost">Bacon Post</Link>
           </li>
           <li>
-            <Link to="catpost">Cat Post</Link>
+            <Link to="/blog/catpost">Cat Post</Link>
           </li>
         </ul>
       </nav>
 
       <Routes>
-        <Route path=":slug" element={<DisplayBlogPost />} />
+        <Route path="/:slug" element={<DisplayBlogPost />} />
       </Routes>
     </>
   );
