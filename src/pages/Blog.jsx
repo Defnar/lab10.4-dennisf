@@ -4,6 +4,7 @@ import DisplayBlogPost from "../components/BlogPost";
 export default function Blog() {
   return (
     <>
+    <h2>Select a blog post</h2>
       <nav>
         <ul>
           <li>

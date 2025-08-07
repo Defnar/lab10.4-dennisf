@@ -6,6 +6,7 @@ import { AuthContext } from "./contexts/context";
 import { useContext } from "react";
 import LogInPage from "./pages/LogInPage";
 import AdminPage from "./pages/AdminPage";
+import Home from "./pages/Home";
 
 function App() {
   const { authToken, logout } = useContext(AuthContext);
@@ -13,6 +14,7 @@ function App() {
     <>
       <nav>
         <ul>
+          <li><Link to="/">Home</Link></li>
           <li>
             <Link to="/blog/">Blogs</Link>
           </li>
@@ -30,6 +32,7 @@ function App() {
       </nav>
       {authToken && <h2>Currently Logged In</h2>}
       <Routes>
+        <Route path="/" element={<Home />} />
         <Route path="/blog/*" element={<Blog />} />
         <Route path="/login/" element={<LogInPage />} />
         <Route path="/admin/" element={<AdminPage />} />

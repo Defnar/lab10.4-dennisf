@@ -8,7 +8,7 @@ export default function LogInPage() {
   const navigate = useNavigate();
 
   const goBack = () => {
-    navigate(-1);
+    navigate("/");
   }
 
   const handleLogIn = () => {
