@@ -5,11 +5,10 @@ import PageNotFound from "./pages/PageNotFound";
 import { AuthContext } from "./contexts/context";
 import { useContext } from "react";
 import LogInPage from "./pages/LogInPage";
+import AdminPage from "./pages/AdminPage";
 
 function App() {
   const { authToken, logout } = useContext(AuthContext);
-  console.log(authToken)
-
   return (
     <>
       <nav>
@@ -17,6 +16,12 @@ function App() {
           <li>
             <Link to="/blog/">Blogs</Link>
           </li>
+
+          {authToken && (
+            <li>
+              <Link to="/admin/">Admin Page</Link>
+            </li>
+          )}
           <li>
             {!authToken && <Link to="/login/">Log In</Link>}
             {authToken && <button onClick={logout}>Log Out</button>}
@@ -27,6 +32,7 @@ function App() {
       <Routes>
         <Route path="/blog/*" element={<Blog />} />
         <Route path="/login/" element={<LogInPage />} />
+        <Route path="/admin/" element={<AdminPage />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
     </>
